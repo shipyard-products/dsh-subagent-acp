@@ -4,6 +4,7 @@ import { Context, Service } from '@deepseek-ai/cordis'
 import { describe, expect, it } from 'vitest'
 import * as clientPlugin from '../src/client/index.js'
 import { AcpStatusCard } from '../src/client/AcpStatusCard.js'
+import { en, NS, zh } from '../src/client/locales.js'
 import type { AcpStatusResponse } from '../src/types.js'
 
 describe('dsh-subagent-acp client UI', () => {
@@ -34,7 +35,7 @@ describe('dsh-subagent-acp client UI', () => {
 
     const html = renderToStaticMarkup(createElement(AcpStatusCard, { initialStatus: status }))
 
-    expect(html).toContain('ACP / Headless Code Agent')
+    expect(html).toContain(zh.title)
     expect(html).toContain('@ai-workspace-lab/dsh-subagent-acp')
     expect(html).toContain('刷新')
     expect(html).toContain('gemini-acp')
@@ -70,8 +71,21 @@ describe('dsh-subagent-acp client UI', () => {
       }
     }
 
-    expect(clientPlugin.inject).toEqual(['slots'])
+    class MockLocale extends Service {
+      readonly dictionaries = new Map<string, Record<string, string>>()
+      constructor(c: Context) { super(c, 'locale') }
+      register(ns: string, locale: string, dictionary: Record<string, string>) {
+        this.dictionaries.set(`${ns}:${locale}`, dictionary)
+        return () => { this.dictionaries.delete(`${ns}:${locale}`) }
+      }
+      bind(ns: string) { return (key: string) => this.dictionaries.get(`${ns}:zh`)?.[key] ?? key }
+      subscribe(_listener: () => void) { return () => {} }
+      getSnapshot() { return { active: 'zh' } }
+    }
+
+    expect(clientPlugin.inject).toEqual(['slots', 'locale'])
     ctx.plugin(MockSlots)
+    ctx.plugin(MockLocale)
     expect(() => ctx.plugin(clientPlugin)).not.toThrow()
     await new Promise((resolve) => setTimeout(resolve, 20))
 
@@ -83,9 +97,11 @@ describe('dsh-subagent-acp client UI', () => {
     expect(entry).toBeDefined()
     expect(entry?.options.order).toBe(10)
 
-    const fallbackHtml = renderToStaticMarkup(entry!.render({})!)
-    expect(fallbackHtml).toContain('ACP / Headless Code Agent')
+    const fallbackHtml = renderToStaticMarkup(createElement(entry!.render, {}))
+    expect(fallbackHtml).toContain(zh.title)
     expect(fallbackHtml).toContain('@ai-workspace-lab/dsh-subagent-acp')
     expect(fallbackHtml).toContain('刷新')
+    expect(zh.title).toBe('ACP / 无头代码智能体')
+    expect(en.title).toBe('ACP / Headless Code Agent')
   })
 })

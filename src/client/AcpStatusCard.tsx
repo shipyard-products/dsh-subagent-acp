@@ -1,9 +1,17 @@
 import { useCallback, useEffect, useRef, useState, type ReactElement } from 'react'
 import type { AcpDetectedCli, AcpStatusResponse } from '../types.js'
+import { en, zh, type AcpLocaleKey } from './locales.js'
 
 export interface AcpStatusCardProps {
   readonly initialStatus?: AcpStatusResponse | null
   readonly fetchImpl?: typeof fetch
+  readonly t?: (key: AcpLocaleKey, values?: Record<string, string | number>) => string
+}
+
+const defaultT = (key: AcpLocaleKey, values?: Record<string, string | number>) => {
+  let value: string = zh[key] ?? en[key]
+  for (const [name, replacement] of Object.entries(values ?? {})) value = value.replaceAll(`{${name}}`, String(replacement))
+  return value
 }
 
 const STATUS_ENDPOINT = '/plugins/subagent-acp/status'
@@ -16,11 +24,14 @@ function formatCliMeta(cli: AcpDetectedCli): string {
 export function AcpStatusCard({
   initialStatus = null,
   fetchImpl,
-}: AcpStatusCardProps = {}): ReactElement {
+  t = defaultT,
+}: AcpStatusCardProps): ReactElement {
   const [status, setStatus] = useState<AcpStatusResponse | null>(initialStatus)
   const [loading, setLoading] = useState<boolean>(initialStatus === null)
   const [error, setError] = useState<string | null>(null)
   const mountedRef = useRef(true)
+  const tRef = useRef(t)
+  tRef.current = t
 
   useEffect(() => {
     mountedRef.current = true
@@ -34,7 +45,7 @@ export function AcpStatusCard({
     if (!fetcher) {
       if (mountedRef.current) {
         setLoading(false)
-        setError('当前环境不支持网络请求')
+        setError(tRef.current('requestUnsupported'))
       }
       return
     }
@@ -61,7 +72,7 @@ export function AcpStatusCard({
     } catch (err) {
       if (mountedRef.current) {
         const message = err instanceof Error ? err.message : String(err)
-        setError(message || '无法获取 ACP 状态')
+        setError(message || tRef.current('statusUnavailable'))
       }
     } finally {
       if (mountedRef.current) {
@@ -82,7 +93,7 @@ export function AcpStatusCard({
     <section className="acp-status-card" data-acp-status-card>
       <div className="acp-card-header">
         <div>
-          <h3 className="acp-card-title">ACP / Headless Code Agent</h3>
+          <h3 className="acp-card-title">{t('title')}</h3>
           <p className="acp-card-subtitle">@ai-workspace-lab/dsh-subagent-acp</p>
         </div>
         <button
@@ -90,22 +101,23 @@ export function AcpStatusCard({
           className="acp-refresh-btn"
           data-acp-refresh
           disabled={loading}
+          aria-label={t(loading ? 'refreshing' : 'refresh')}
           onClick={() => {
             void loadStatus()
           }}
         >
-          {loading ? '刷新中…' : '刷新'}
+          {t(loading ? 'refreshing' : 'refresh')}
         </button>
       </div>
 
       {error && (
         <div className="acp-status-error" role="status">
-          状态检测失败：{error}
+          {t('readFailed', { error })}
         </div>
       )}
 
       {!error && loading && !status && (
-        <div className="acp-status-hint">正在检测本地 ACP CLI…</div>
+        <div className="acp-status-hint">{t('checking')}</div>
       )}
 
       {clis.length > 0 && (
@@ -122,7 +134,7 @@ export function AcpStatusCard({
                 className={`acp-badge ${cli.available ? 'acp-badge-available' : 'acp-badge-missing'}`}
                 data-acp-available={cli.available ? 'true' : 'false'}
               >
-                {cli.available ? '可用' : '未检测到'}
+                {t(cli.available ? 'available' : 'missing')}
               </span>
             </div>
           ))}
@@ -131,7 +143,7 @@ export function AcpStatusCard({
 
       {modes.length > 0 && (
         <div className="acp-modes-row" data-acp-modes>
-          <span className="acp-modes-label">模式</span>
+          <span className="acp-modes-label">{t('mode')}</span>
           {modes.map((mode) => (
             <span key={mode} className="acp-mode-pill" data-acp-mode={mode}>
               {mode}
