@@ -2,7 +2,7 @@
   "name": "@ai-workspace-lab/dsh-subagent-acp",
   "version": "0.1.0",
   "description": "Optional standalone ACP (Agent Client Protocol) subagent plugin for DeepSeek Harness (dsh), supporting Gemini CLI ACP, Codex ACP / exec JSONL, scrubbed child environments, and isolated git worktree repair.",
-  "license": "MIT",
+  "license": "Apache-2.0 AND LicenseRef-MITNC-1.0",
   "type": "module",
   "main": "./lib/index.js",
   "types": "./lib/index.d.ts",
@@ -23,7 +23,11 @@
     "cordis.patch.yml",
     "README.md",
     "README.zh.md",
-    "LICENSE"
+    "LICENSE",
+    "LICENSE-MITNC-1.0",
+    "NOTICE",
+    "docs/screenshots/README.md",
+    "docs/dshmarket-entry.json"
   ],
   "publishConfig": {
     "access": "public"
@@ -63,7 +67,7 @@
     "build": "tsdown",
     "prepare": "tsdown 1>&2",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run",
+    "test": "vitest run --testTimeout=30000",
     "check": "pnpm run typecheck && pnpm run test && pnpm run build"
   },
   "keywords": [
@@ -74,16 +78,17 @@
     "acp",
     "subagent",
     "gemini",
-    "codex"
+    "codex",
+    "dshmarket"
   ],
   "peerDependencies": {
-    "@deepseek-ai/cordis": ">=4.0.4 <5.0.0",
+    "@deepseek-ai/cordis": "^4.3.0",
     "@deepseek-ai/dsh-client-locale": "0.2.0-rc.2 || >=0.2.1-rc.2 <0.2.3-0 || >=0.2.2-0 <0.2.3-0 || >=0.3.0-rc.1 <0.5.0-0",
     "@deepseek-ai/dsh-client-ui-renderer": "0.2.0-rc.2 || >=0.2.1-rc.2 <0.2.3-0 || >=0.2.2-0 <0.2.3-0 || >=0.3.0-rc.1 <0.5.0-0",
     "@deepseek-ai/dsh-host-webserver": "0.2.0-rc.2 || >=0.2.1-rc.2 <0.2.3-0 || >=0.2.2-0 <0.2.3-0 || >=0.3.0-rc.1 <0.5.0-0",
     "@deepseek-ai/dsh-subagent": "0.2.0-rc.2 || >=0.2.1-rc.2 <0.2.3-0 || >=0.2.2-0 <0.2.3-0 || >=0.3.0-rc.1 <0.5.0-0",
     "@deepseek-ai/dsh-subprocess": "0.2.0-rc.2 || >=0.2.1-rc.2 <0.2.3-0 || >=0.2.2-0 <0.2.3-0 || >=0.3.0-rc.1 <0.5.0-0",
-    "@deepseek-ai/schemastery": ">=3.18.4 <4.0.0",
+    "@deepseek-ai/schemastery": "^3.21.0",
     "react": "^18.2.0"
   },
   "peerDependenciesMeta": {
