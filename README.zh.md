@@ -8,7 +8,9 @@ A standalone Agent Client Protocol subagent with streamed sessions, guarded perm
 
 ## 插件展示
 
-**NEED_SCREENSHOT** — 请按[截图拍摄清单](./docs/screenshots/README.md)补充真实界面截图。现有图片未完成隐私与格式审核，暂不展示。
+![ACP 命令行代理与工作模式](./docs/screenshots/overview.png)
+
+XWorkmate.app 内置运行时 · Cloud-Web · 隔离演示环境，状态来自模拟数据。
 
 ## 插件特性
 

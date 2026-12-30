@@ -8,7 +8,9 @@ A standalone Agent Client Protocol subagent with streamed sessions, guarded perm
 
 ## Showcase
 
-**NEED_SCREENSHOT** — see [the capture checklist](./docs/screenshots/README.md). Do not publish existing screenshots until they are reviewed for privacy and format.
+![ACP command-line agents and modes](./docs/screenshots/overview.png)
+
+XWorkmate.app runtime · Cloud-Web · isolated demo profile with simulated status data.
 
 ## Features
 
