@@ -36,7 +36,7 @@ export * from './tools.js'
 export const name = '@ai-workspace-lab/dsh-subagent-acp'
 export const inject: string[] = []
 
-const PLUGIN_VERSION = '0.1.0'
+const PLUGIN_VERSION = '0.1.1'
 const SUPPORTED_ENGINES = [
   'antigravity-acp',
   'codex-acp',
