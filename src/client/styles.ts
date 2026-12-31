@@ -27,6 +27,9 @@ export const ACP_STATUS_CARD_CSS = `
   font-size: 13px;
   line-height: 1.45;
   box-sizing: border-box;
+  min-width: 0;
+  width: 100%;
+  max-width: 100%;
 }
 
 body[data-ds-dark-theme] .acp-status-card {
@@ -52,6 +55,12 @@ body[data-ds-dark-theme] .acp-status-card {
   align-items: flex-start;
   justify-content: space-between;
   gap: 12px;
+  flex-wrap: wrap;
+}
+
+.acp-card-header > div {
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .acp-card-title {
@@ -69,7 +78,9 @@ body[data-ds-dark-theme] .acp-status-card {
 }
 
 .acp-refresh-btn {
-  padding: 5px 11px;
+  box-sizing: border-box;
+  min-height: 44px;
+  padding: 8px 12px;
   border: 1px solid var(--acp-border);
   border-radius: 8px;
   background: var(--acp-surface-muted);
@@ -107,6 +118,26 @@ body[data-ds-dark-theme] .acp-status-card {
   border-radius: 10px;
   background: var(--acp-surface-muted);
   border: 1px solid var(--acp-border);
+  min-width: 0;
+}
+
+@media (max-width: 480px) {
+  .acp-card-header {
+    align-items: stretch;
+  }
+
+  .acp-refresh-btn {
+    align-self: flex-start;
+  }
+
+  .acp-cli-row {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .acp-cli-main {
+    flex: 1 1 100%;
+  }
 }
 
 .acp-cli-main {
